@@ -1,0 +1,8 @@
+@charset "utf-8";
+.img-box{
+    width:960px;
+    justify-content: space-between;
+}
+.img-box img{
+    width:300px;
+}
