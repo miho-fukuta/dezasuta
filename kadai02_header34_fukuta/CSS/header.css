@@ -1,0 +1,95 @@
+
+/* ヘッダー全体（幅960px・中央寄せ） */
+.header {
+  width: 960px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+/* 左側：タイトル */
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 右側：ナビゲーション */
+.nav-list {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list li {
+  display: flex;
+  align-items: center;
+}
+
+/* 項目同士の間の縦線 */
+.nav-list li + li::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 16px;
+  background-color: #999999;
+}
+
+.nav-list a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #333333;
+text-decoration: none;
+}
+
+/* 右端項目の外側余白を詰める */
+.nav-list li:last-child a {
+  padding-right: 0;
+}
+
+/* 画面が768pxより狭くなったとき */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+box-sizing: border-box;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .header nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-list li {
+    justify-content: flex-start;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .nav-list li:last-child {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* 横並び用の縦線を非表示 */
+  .nav-list li + li::before {
+    display: none;
+  }
+
+  .nav-list a,
+  .nav-list li:last-child a {
+    width: 100%;
+    padding: 12px 16px;
+    text-align: left;
+  }
+}
+
